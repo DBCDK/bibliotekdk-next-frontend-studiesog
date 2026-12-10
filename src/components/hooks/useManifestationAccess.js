@@ -8,6 +8,15 @@ import useAuthentication from "@/components/hooks/user/useAuthentication";
 import useSubdomainToAgency from "@/components/hooks/useSubdomainToAgency";
 import useRights from "@/components/hooks/user/useRights";
 
+// Access types the frontend knows how to render - anything else (e.g. Publizon) is filtered away
+const SUPPORTED_ACCESS_TYPES = [
+  AccessEnum.ACCESS_URL,
+  AccessEnum.RETRIEVER_SERVICE,
+  AccessEnum.EREOL,
+  AccessEnum.DIGITAL_ARTICLE_SERVICE,
+  AccessEnum.INTER_LIBRARY_LOAN,
+];
+
 /**
  * Sorting entries of the access array
  *
@@ -161,8 +170,7 @@ export function useManifestationAccess({ pids, filter }) {
 
     const flattenedAccess = flattenAccess(data?.manifestations).filter(
       (entry) => {
-        // Publizon is not supported in the frontend yet
-        if (entry.__typename === AccessEnum.PUBLIZON) {
+        if (!SUPPORTED_ACCESS_TYPES.includes(entry.__typename)) {
           return false;
         }
         if (!filter) {
