@@ -161,6 +161,10 @@ export function useManifestationAccess({ pids, filter }) {
 
     const flattenedAccess = flattenAccess(data?.manifestations).filter(
       (entry) => {
+        // Publizon is not supported in the frontend yet
+        if (entry.__typename === AccessEnum.PUBLIZON) {
+          return false;
+        }
         if (!filter) {
           return true;
         }
